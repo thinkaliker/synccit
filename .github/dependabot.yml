@@ -18,3 +18,17 @@ updates:
     directory: /
     schedule:
       interval: weekly
+  # mariadb in docker-compose.yml and mailpit in tests/docker-compose.smoke.yml.
+  # A MariaDB major bump has to run mariadb-upgrade against the existing data
+  # volume, which the smoke test's fresh database never exercises, so those
+  # are left to be done by hand.
+  - package-ecosystem: docker-compose
+    directories:
+      - /
+      - /tests
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: mariadb
+        update-types:
+          - version-update:semver-major
