@@ -94,6 +94,11 @@ services:
       MYSQL_USER: ${DB_USER:-synccit}
       MYSQL_PASSWORD: ${DB_PASS:-synccit}
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-changeme}
+      # The mariadb:11 tag floats across release series (11.4 -> 11.8, ...),
+      # and MariaDB treats each series as a major upgrade. When the image is
+      # newer than the data in the volume, run mariadb-upgrade on startup
+      # (after backing up the mysql system schema into the volume).
+      MARIADB_AUTO_UPGRADE: "1"
     container_name: synccit_db
     volumes:
       - synccit_db_data:/var/lib/mysql
