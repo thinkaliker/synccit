@@ -91,8 +91,8 @@ already has users, so it can't be pointed at a real deployment by mistake.
 
 ## Requirements
 
-* PHP 8.2 or newer; 8.5 recommended (it's what the Docker image runs, with
-  security fixes until the end of 2029). Use a patched release: anything below
+* PHP 8.2 or newer; 8.6 recommended (it's what the Docker image runs, with
+  security fixes until the end of 2030). Use a patched release: anything below
   8.2.35 / 8.3.36 / 8.4.27 / 8.5.12 is open to the PHP2Shell RCEs
   (CVE-2026-109618, CVE-2026-109619)
 * MySQL or MariaDB database

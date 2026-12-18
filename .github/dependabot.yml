@@ -3,7 +3,7 @@
 # it is merged and published.
 version: 2
 updates:
-  # php:8.5.x-apache-trixie in the Dockerfile
+  # php:8.x.y-apache-trixie in the Dockerfile
   - package-ecosystem: docker
     directory: /
     schedule:

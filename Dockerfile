@@ -1,12 +1,13 @@
-# Pinned to the trixie variant and an exact PHP release for reproducibility.
-# PHP 8.5 gets security fixes until 2029-12-31. 8.5.12 is the minimum safe 8.5
-# release: anything older is vulnerable to the unauthenticated RCEs
-# CVE-2026-109618 / CVE-2026-109619 ("PHP2Shell", fixed 2026-10-21). Bump this
-# for future PHP security releases; never go below it.
+# Pinned to the trixie variant and an exact, stable PHP release for
+# reproducibility. Never use an RC tag here: Dependabot has proposed them
+# (8.6.0RC7, 8.6.1RC1), so check that a PHP bump PR names a final release.
+# PHP 8.6 gets security fixes until 2030-12-31. Releases older than 8.5.12 are
+# vulnerable to the unauthenticated RCEs CVE-2026-109618 / CVE-2026-109619
+# ("PHP2Shell", fixed 2026-10-21). Bump this for future PHP security releases.
 # For full immutability, pin by digest. Get it with:
-#   docker buildx imagetools inspect php:8.5.12-apache-trixie --format '{{.Manifest.Digest}}'
-# then use:  FROM php:8.5.12-apache-trixie@sha256:<digest>
-FROM php:8.6.1RC1-apache-trixie
+#   docker buildx imagetools inspect php:8.6.1-apache-trixie --format '{{.Manifest.Digest}}'
+# then use:  FROM php:8.6.1-apache-trixie@sha256:<digest>
+FROM php:8.6.1-apache-trixie
 
 # Enable mod_rewrite, plus mod_remoteip so the access log and PHP see the real
 # client IP rather than the reverse proxy's (see apache.conf)
